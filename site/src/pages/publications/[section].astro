@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PublicationsBody from '../../components/PublicationsBody.astro';
+import type { PubSection as Section } from '../../lib/data';
+
+export function getStaticPaths() {
+  const titles: Record<Section, string> = {
+    journals: 'Journal articles',
+    conferences: 'Conference papers',
+    talks: 'Talks',
+    posters: 'Posters',
+  };
+  return Object.entries(titles).map(([section, title]) => ({ params: { section }, props: { title } }));
+}
+
+const section = Astro.params.section as Section;
+const { title } = Astro.props;
+---
+
+<Base title={title} description={`${title} by Anirban Nandi.`}>
+  <div class="wrap page">
+    <PublicationsBody only={section} />
+  </div>
+</Base>

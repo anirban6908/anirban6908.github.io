@@ -1,0 +1,344 @@
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/inter/opsz-italic.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/*
+ * Colors follow the system theme until the visitor picks one with the header toggle,
+ * which sets data-theme on <html>. light-dark() resolves against color-scheme.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#fbfbf9, #0e1013);
+  --surface: light-dark(#f3f2ee, #16191e);
+  --line: light-dark(#e4e2dc, #252931);
+  --fg: light-dark(#18191c, #e7e5e0);
+  --muted: light-dark(#5e636c, #8d929b);
+  --accent: light-dark(#a9530a, #f0a640);
+  --accent-2: light-dark(#c2185b, #f0649c);
+  --accent-3: light-dark(#0b6fad, #63bdf2);
+
+  --sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --measure: 42rem;
+  --wide: 68rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  --astro-code-foreground: light-dark(#24262b, #d9d6cf);
+  --astro-code-background: var(--surface);
+  --astro-code-token-comment: light-dark(#7a808a, #6f7581);
+  --astro-code-token-constant: var(--accent-3);
+  --astro-code-token-function: var(--accent);
+  --astro-code-token-keyword: var(--accent-2);
+  --astro-code-token-link: var(--accent);
+  --astro-code-token-parameter: light-dark(#7a4b12, #f2d7a6);
+  --astro-code-token-punctuation: light-dark(#6b7079, #979ca6);
+  --astro-code-token-string: light-dark(#2f7a3d, #9fd8a8);
+  --astro-code-token-string-expression: light-dark(#2f7a3d, #9fd8a8);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  font-optical-sizing: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg,
+canvas,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 3rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.08rem;
+  margin: 2.25rem 0 0.75rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1.1em;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+:not(pre) > code {
+  background: var(--surface);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  background: var(--surface) !important;
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  font-size: 0.82rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 3rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.dim {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 4rem;
+}
+
+.page-intro {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin-bottom: 2.5rem;
+}
+
+.stamp {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose img {
+  border-radius: 4px;
+  margin: 1.5rem 0;
+  height: auto;
+}
+
+.prose figure {
+  margin: 2rem 0;
+}
+
+.prose figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.prose .bleed {
+  max-width: min(var(--wide), calc(100vw - 2 * var(--gutter)));
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose h2 {
+  margin-top: 3rem;
+}
+
+.prose .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+  background: #fff;
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+
+.prose .pair img {
+  margin: 0;
+  width: 100%;
+}
+
+.prose .video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+}
+
+.prose .widget {
+  width: min(58rem, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color-scheme: light;
+  margin: 1.5rem 0 2rem;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

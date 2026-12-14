@@ -1,0 +1,49 @@
+- id: allen-showcase-2019
+  kind: talk
+  title: Enlightening the Chandelier
+  event: Allen Institute Showcase, team talk
+  place: Seattle, WA
+  date: November 2019
+  url: https://www.youtube.com/watch?v=9Zwd_y_NP8o
+
+- id: siu-langenhop-2017
+  kind: talk
+  title: Invited talk
+  event: Langenhop Lecture and SIU Mathematics Conference, Southern Illinois University
+  place: Carbondale, IL
+  date: May 2017
+
+- id: cdc-2014
+  kind: talk
+  title: "Neurocontrol: manipulating neural activity via exogenous stimulation"
+  event: IEEE Conference on Decision and Control (CDC)
+  place: Los Angeles, CA
+  date: December 2014
+
+- id: sfn-2018
+  kind: poster
+  title: Generating all-active biophysical models for human and mouse neurons
+  event: Society for Neuroscience (SfN)
+  place: San Diego, CA
+  date: November 2018
+
+- id: ocns-2018
+  kind: poster
+  title: Development of realistic single-neuron models of mouse V1 capturing in-vitro and in-vivo properties
+  event: Organization for Computational Neurosciences (OCNS) meeting
+  place: Seattle, WA
+  date: July 2018
+
+- id: icmns-2017
+  kind: poster
+  title: Phasic response motifs are optimal for persistent detections
+  event: International Conference on Mathematical Neuroscience (ICMNS)
+  place: Boulder, CO
+  date: June 2017
+
+- id: wustl-neurocontrol-2017
+  kind: poster
+  title: Are neural trajectories optimal lines of evidence for unambiguous sensory detection?
+  event: Workshop on Brain Dynamics and Neurocontrol Engineering, Washington University in St. Louis
+  place: St. Louis, MO
+  date: June 2017

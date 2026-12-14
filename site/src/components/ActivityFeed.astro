@@ -1,0 +1,124 @@
+---
+import type { Activity } from '../lib/data';
+import { formatDate } from '../lib/data';
+
+interface Props {
+  items: Activity[];
+  limit?: number;
+}
+
+const { items, limit = 7 } = Astro.props;
+const shown = items.slice(0, limit);
+const repoIsObject = (item: Activity) =>
+  item.kind === 'fork' || item.kind === 'star' || item.text === 'Created repository';
+---
+
+{
+  shown.length ? (
+    <ol class="feed">
+      {shown.map((item) => (
+        <li>
+          <time datetime={item.date} data-relative>
+            {formatDate(item.date, { month: 'short', day: 'numeric' })}
+          </time>
+          <div>
+            <p class="what">
+              {item.text} {!repoIsObject(item) && 'in '}
+              <a href={item.repoUrl}>{item.repo}</a>
+            </p>
+            {item.title && (
+              <p class="title">
+                <a href={item.url}>{item.title}</a>
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="dim">No public GitHub activity in the last 90 days.</p>
+  )
+}
+
+<script>
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const units: [Intl.RelativeTimeFormatUnit, number][] = [
+    ['year', 365 * 864e5],
+    ['month', 30 * 864e5],
+    ['week', 7 * 864e5],
+    ['day', 864e5],
+    ['hour', 36e5],
+  ];
+  document.querySelectorAll<HTMLTimeElement>('time[data-relative]').forEach((el) => {
+    const diff = new Date(el.dateTime).getTime() - Date.now();
+    const [unit, ms] = units.find(([, ms]) => Math.abs(diff) >= ms) ?? ['hour', 36e5];
+    el.title = el.textContent ?? '';
+    el.textContent = rtf.format(Math.round(diff / ms), unit);
+  });
+</script>
+
+<style>
+  .feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    align-items: baseline;
+  }
+
+  li + li {
+    margin-top: 1rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  time,
+  .what {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  time {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .what a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .what a:hover {
+    color: var(--accent);
+  }
+
+  .title {
+    margin-top: 0.1rem;
+    font-size: 0.97rem;
+    line-height: 1.45;
+  }
+
+  .title a {
+    color: var(--fg);
+    text-decoration-color: var(--line);
+  }
+
+  .title a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 34rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

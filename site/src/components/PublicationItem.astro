@@ -1,0 +1,101 @@
+---
+import type { Pub } from '../lib/data';
+import { authorTokens, doiUrl } from '../lib/data';
+
+interface Props {
+  pub: Pub;
+  showYear?: boolean;
+}
+
+const { pub, showYear = true } = Astro.props;
+const href = pub.doi ? doiUrl(pub.doi) : pub.url;
+const tokens = authorTokens(pub.authors);
+---
+
+<li class="pub">
+  <p class="title">
+    {href ? <a href={href}>{pub.title}</a> : pub.title}
+  </p>
+  <p class="authors">
+    {
+      tokens.map((t, i) => {
+        const sep = i < tokens.length - 1 ? ', ' : '';
+        if ('gap' in t) return <><span class="dim">…</span>{sep}</>;
+        return t.me ? <><strong>{t.name}</strong>{sep}</> : `${t.name}${sep}`;
+      })
+    }
+  </p>
+  <p class="venue">
+    <em>{pub.venue}</em>{pub.details && `, ${pub.details}`}{showYear && `, ${pub.year}`}
+  </p>
+  <p class="meta">
+    {!!pub.citations && <span class="cites">{pub.citations} {pub.citations === 1 ? 'citation' : 'citations'}</span>}
+    {pub.preprint && <a href={doiUrl(pub.preprint)}>preprint</a>}
+    {pub.discovered && <span class="found">added automatically from OpenAlex</span>}
+  </p>
+</li>
+
+<style>
+  .pub {
+    padding-block: 0.9rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .title {
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 0.3rem;
+  }
+
+  .title a {
+    color: var(--fg);
+    text-decoration-color: var(--line);
+  }
+
+  .title a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .authors,
+  .venue {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .authors strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin-top: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .meta:empty {
+    display: none;
+  }
+
+  .meta a {
+    color: inherit;
+  }
+
+  .cites {
+    color: var(--accent);
+  }
+
+  .found {
+    font-style: italic;
+  }
+</style>

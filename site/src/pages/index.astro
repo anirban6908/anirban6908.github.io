@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ActivityFeed from '../components/ActivityFeed.astro';
+import ContributionRaster from '../components/ContributionRaster.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { github, getPublications, citationStats, getPosts, formatDate } from '../lib/data';
+
+const pubs = await getPublications();
+const stats = citationStats(pubs);
+const recent = pubs.filter((p) => p.kind === 'journal').slice(0, 3);
+const posts = await getPosts();
+
+const news = [
+  {
+    year: '2020',
+    html: 'Career update: I am super excited to join <a href="https://grail.com/">Grail</a> as a Computational Scientist in their mission towards early cancer detection!',
+  },
+  {
+    year: '2020',
+    html: 'Our manuscript on large-scale detailed biophysical modeling of single neurons is up on <a href="https://www.biorxiv.org/content/10.1101/2020.04.09.030239v1">bioRxiv</a>. It was later published in <a href="https://doi.org/10.1016/j.celrep.2022.111176">Cell Reports</a>.',
+  },
+  {
+    year: '2020',
+    html: 'Check out the <a href="https://www.discovermagazine.com/mind/your-brain-cells-jiggle-with-every-heartbeat">coverage</a> of our collaborative (Allen Institute + Cedars-Sinai) effort: what our heartbeats reveal about our brains.',
+  },
+  {
+    year: '2019',
+    html: 'Our team talk at the Allen Institute Showcase is online: <a href="https://youtu.be/9Zwd_y_NP8o">Enlightening the Chandelier</a>.',
+  },
+];
+---
+
+<Base>
+  <Hero />
+
+  <div class="wrap home">
+    <section class="row" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <div class="body">
+        <p>
+          Welcome to my website! I'm Anirban Nandi, a computational neuroscientist by profession and electrical engineer by
+          training. I grew up in Kolkata, India, where I completed my undergraduate studies at <a href="http://www.jaduniv.edu.in/">Jadavpur University</a> before flying all the way to the U.S. to earn my Ph.D. at <a href="https://wustl.edu/">Washington University in St. Louis</a>.
+        </p>
+        <p>
+          From there, I joined the <a href="https://alleninstitute.org/">Allen Institute for Brain Science</a> in Seattle as
+          a Scientist, where my work focused on developing in-silico representations of the most fundamental component of brain
+          circuitry: neurons. These models incorporate various data modalities and help us gain insights into the structural
+          organization as well as network dynamics of the mammalian brain.
+        </p>
+        <p class="more"><a href="/research/">More about my research</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="pubs-heading">
+      <h2 id="pubs-heading">Publications</h2>
+      <div class="body">
+        <p class="stats">
+          <strong>{stats.total}</strong> citations across <strong>{stats.papers}</strong> papers, h-index <strong>{stats.hIndex}</strong>
+        </p>
+        <ol class="plain">
+          {recent.map((pub) => <PublicationItem pub={pub} />)}
+        </ol>
+        <p class="more"><a href="/publications/">All publications, talks and posters</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="writing-heading">
+      <h2 id="writing-heading">Writing</h2>
+      <div class="body">
+        <ul class="plain posts">
+          {
+            posts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                <p>{post.data.excerpt}</p>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, { year: 'numeric', month: 'long' })}</time>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">On GitHub</h2>
+      <div class="body">
+        {github.calendar && github.profile && <ContributionRaster calendar={github.calendar} profileUrl={github.profile.url} />}
+        <ActivityFeed items={github.activity ?? []} limit={5} />
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <div class="body">
+        <ul class="plain news">
+          {
+            news.map((n) => (
+              <li>
+                <span class="year">{n.year}</span>
+                <p set:html={n.html} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, var(--measure));
+    gap: 0.75rem 2.5rem;
+    padding-block: 2.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .row h2 {
+    margin: 0;
+    padding-top: 0.2rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .more {
+    margin-top: 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .more a {
+    color: var(--fg);
+    text-decoration-color: var(--line);
+  }
+
+  .more a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .stats {
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .stats strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .posts li + li {
+    margin-top: 1.5rem;
+  }
+
+  .posts a {
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .posts a:hover {
+    color: var(--accent);
+  }
+
+  .posts p {
+    margin: 0.25rem 0 0.3rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .posts time,
+  .news .year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .news li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .news li + li {
+    margin-top: 1rem;
+  }
+
+  .news .year {
+    padding-top: 0.2rem;
+  }
+
+  .news p {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 48rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 2.25rem;
+    }
+
+    .row h2 {
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import abstract from '../assets/opt_graphical_abstract.png';
+import network from '../assets/300_neurons.png';
+import control from '../assets/spike_control.png';
+---
+
+<Base title="Research" description="Research by Anirban Nandi: biophysically detailed neuron models, network simulations, and control theory for neural stimulation.">
+  <div class="wrap page">
+    <h1>Research snapshot</h1>
+    <p class="page-intro">
+      Here is a highlight of some of the projects I have worked on over the past few years. The central theme is using
+      optimization, statistical modeling, machine learning, control and dynamical systems to gain a deeper understanding of
+      neural circuits.
+    </p>
+
+    <section class="area">
+      <div class="text prose">
+        <h2>Biophysically detailed models of single neurons</h2>
+        <p>
+          Using morphology (diameter and length of digitally reconstructed segments) and electrophysiology (in-vitro
+          recordings of the membrane voltage under a standardized set of current protocols) to constrain a multi-compartmental
+          model of single neurons.
+        </p>
+        <ul>
+          <li>
+            Distribute a set of active conductances along the entire morphology (hence the name all-active models) and fit the
+            maximal values for these conductances with a multi-objective optimization framework using evolutionary algorithms.
+          </li>
+          <li>Do the optimized conductances preserve information about the broader cell-type identity?</li>
+          <li>
+            Establish causal relationships between different modalities of data: are the ion channels indicative of the genetic
+            signature of the underlying cell, and how do these channels affect electrophysiological properties such as the shape
+            of the action potential and the afterhyperpolarization (AHP)?
+          </li>
+        </ul>
+        <p class="links">
+          <a href="https://doi.org/10.1016/j.celrep.2022.111176">Paper in Cell Reports (2022)</a>
+          <a href="https://github.com/AllenInstitute/All-active-Workflow">All-active-Workflow on GitHub</a>
+        </p>
+      </div>
+      <figure>
+        <Image src={abstract} alt="Graphical abstract: a reconstructed pyramidal neuron and its spiking response to a current step feed an optimization that fits membrane properties and sodium, potassium and calcium conductances across the morphology" widths={[480, 960]} sizes="(max-width: 60rem) 100vw, 28rem" />
+      </figure>
+    </section>
+
+    <section class="area">
+      <div class="text prose">
+        <h2>Networks of neuron models: computational power, connectivity rules, and extracellular signatures</h2>
+        <ul>
+          <li>
+            Probe computational properties by simulating biophysically realistic models of neurons, and networks of them under
+            synaptic input resembling real physiological states. Can we classify neurons by their computational bandwidth,
+            within species across regions and across species in homologous regions?
+          </li>
+          <li>
+            Examine the efficacy of the unique structural connectivity of specialized cells (<strong>chandelier cells</strong>), as
+            seen in electron microscopy (EM) data, by simulating single neurons and networks under equivalent synapse
+            configurations.
+          </li>
+          <li>
+            Use experimental (in-vivo) and simulated extracellular signatures of neurons along recording depth to link
+            multi-modal data and infer cell types.
+          </li>
+        </ul>
+        <p class="links">
+          <a href="https://doi.org/10.7554/eLife.73783">Axo-axonic inhibition in eLife (2021)</a>
+          <a href="https://doi.org/10.1038/s41467-023-37844-8">Cell classes in Nature Communications (2023)</a>
+        </p>
+      </div>
+      <figure class="narrow">
+        <Image src={network} alt="A dense column of about 300 detailed neuron models, dendrites drawn in grey and red" widths={[300, 600]} sizes="14rem" />
+      </figure>
+    </section>
+
+    <section class="area">
+      <div class="text prose">
+        <h2>Control-theoretic design of stimulation for neural circuits</h2>
+        <p>Neurocontrol: leveraging control-theoretic principles to systematically perturb neural circuits.</p>
+        <ul>
+          <li>
+            Fit a point process generalized linear model to neural spiking data and use this model to design exogenous
+            stimulation for target spiking patterns in the underlying system.
+          </li>
+          <li>Apply systems and optimal control theory to design inputs for non-linear dynamical systems.</li>
+          <li>A generative decision model hypothesis that explains the neural dynamics in experimental data from locust olfactory circuits.</li>
+        </ul>
+        <p class="links">
+          <a href="https://doi.org/10.1137/17M1161580">Optimal control in SIAM J. Control Optim. (2019)</a>
+          <a href="https://doi.org/10.1523/JNEUROSCI.2185-19.2020">Sensory detection in J. Neurosci. (2020)</a>
+        </p>
+      </div>
+      <figure class="stack">
+        <img src="/assets/images/Mouse.gif" alt="Animated cartoon of a mouse in an arena" width="320" height="250" loading="lazy" />
+        <Image src={control} alt="A target spiking pattern across seven neurons next to the patterns produced by designed stimulation, with voltage traces, the stimulation sequence, and phase-plane trajectories for two neurons" widths={[480, 960]} sizes="(max-width: 60rem) 100vw, 28rem" />
+      </figure>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .area {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .area h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  figure {
+    margin: 0;
+    background: #fff;
+    border-radius: 3px;
+    padding: 1rem;
+  }
+
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  figure.narrow {
+    max-width: 14rem;
+  }
+
+  figure.stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 60rem) {
+    .area {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

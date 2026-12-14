@@ -1,0 +1,72 @@
+---
+import { site } from '../site.config';
+import { github, scholar, formatDate } from '../lib/data';
+
+const links = [
+  { label: 'GitHub', href: `https://github.com/${site.github}` },
+  { label: 'Google Scholar', href: site.scholar },
+  { label: 'ORCID', href: `https://orcid.org/${site.orcid}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/in/${site.linkedin}` },
+  { label: 'X / Twitter', href: `https://twitter.com/${site.twitter}` },
+  { label: 'Email', href: `mailto:${site.email}` },
+  { label: 'RSS', href: '/feed.xml' },
+];
+const refreshed = github.fetchedAt ?? scholar.fetchedAt;
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="stamp">
+      Static site built with Astro and deployed by GitHub Actions.
+      {refreshed && <>GitHub activity and citation counts last refreshed {formatDate(refreshed)}.</>}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--fg);
+  }
+
+  .stamp {
+    margin: 0;
+    max-width: 34rem;
+  }
+</style>
