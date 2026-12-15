@@ -10,7 +10,7 @@ interface Props {
 const { pub, showYear = true } = Astro.props;
 const href = pub.doi ? doiUrl(pub.doi) : pub.url;
 const tokens = authorTokens(pub.authors);
-const hasMeta = Boolean(pub.citations || pub.preprint || pub.discovered);
+const hasMeta = Boolean(pub.preprint || pub.discovered);
 ---
 
 <li class="pub">
@@ -32,7 +32,6 @@ const hasMeta = Boolean(pub.citations || pub.preprint || pub.discovered);
   {
     hasMeta && (
       <p class="meta">
-        {!!pub.citations && <span class="cites">{pub.citations} {pub.citations === 1 ? 'citation' : 'citations'}</span>}
         {pub.preprint && <a href={doiUrl(pub.preprint)}>preprint</a>}
         {pub.discovered && <span class="found">added automatically from OpenAlex</span>}
       </p>
@@ -90,10 +89,6 @@ const hasMeta = Boolean(pub.citations || pub.preprint || pub.discovered);
 
   .meta a {
     color: inherit;
-  }
-
-  .cites {
-    color: var(--accent);
   }
 
   .found {

@@ -22,7 +22,7 @@ const pages: Doc[] = [
     url: '/research/',
     text: 'Biophysically detailed models of single neurons, all-active models, evolutionary optimization, ion channels, cell types. Networks of neuron models, chandelier cells, electron microscopy, extracellular signatures. Control theory, neurocontrol, point process generalized linear models, optimal control.',
   },
-  { type: 'page', title: 'Publications', url: '/publications/', text: 'Journal articles, conference papers, talks, posters, citation counts.' },
+  { type: 'page', title: 'Publications', url: '/publications/', text: 'Journal articles, conference papers, talks and posters.' },
   { type: 'page', title: 'Contact', url: '/contact/', text: 'Email, GitHub, LinkedIn, Twitter, Google Scholar, ORCID.' },
   { type: 'page', title: 'CV (PDF)', url: site.cv, text: 'Curriculum vitae, academic experience, education, publications.' },
   { type: 'page', title: 'Résumé (PDF)', url: site.resume, text: 'Résumé, industry experience, education, skills.' },

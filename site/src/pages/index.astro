@@ -5,10 +5,9 @@ import ActivityFeed from '../components/ActivityFeed.astro';
 import ContributionRaster from '../components/ContributionRaster.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import { social } from '../site.config';
-import { github, getPublications, citationStats, getPosts, formatDate } from '../lib/data';
+import { github, getPublications, getPosts, formatDate } from '../lib/data';
 
 const pubs = await getPublications();
-const stats = citationStats(pubs);
 const recent = pubs.filter((p) => p.kind === 'journal').slice(0, 3);
 const posts = await getPosts();
 
@@ -56,9 +55,6 @@ const news = [
     <section class="row" aria-labelledby="pubs-heading">
       <h2 id="pubs-heading">Publications</h2>
       <div class="body">
-        <p class="stats">
-          <strong>{stats.total}</strong> citations across <strong>{stats.papers}</strong> papers, h-index <strong>{stats.hIndex}</strong>
-        </p>
         <ol class="plain">
           {recent.map((pub) => <PublicationItem pub={pub} />)}
         </ol>
@@ -151,18 +147,6 @@ const news = [
   .more a:hover {
     color: var(--accent);
     text-decoration-color: currentColor;
-  }
-
-  .stats {
-    font-size: 0.92rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
-
-  .stats strong {
-    color: var(--fg);
-    font-weight: 600;
   }
 
   .posts li + li {

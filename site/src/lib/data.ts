@@ -66,16 +66,6 @@ export async function getPublications(): Promise<Pub[]> {
   );
 }
 
-export function citationStats(pubs: Pub[]) {
-  const counts = pubs
-    .map((p) => p.citations)
-    .filter((c): c is number => typeof c === 'number')
-    .sort((a, b) => b - a);
-  const total = counts.reduce((sum, c) => sum + c, 0);
-  const hIndex = counts.filter((c, i) => c >= i + 1).length;
-  return { total, hIndex, papers: counts.length };
-}
-
 export async function getPosts() {
   return (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }

@@ -1,7 +1,7 @@
 ---
 import PublicationItem from './PublicationItem.astro';
 import { social } from '../site.config';
-import { getPublications, getPresentations, citationStats, scholar, formatDate, type Pub, type PubSection as Section } from '../lib/data';
+import { getPublications, getPresentations, type Pub, type PubSection as Section } from '../lib/data';
 
 interface Props {
   only?: Section;
@@ -12,7 +12,6 @@ const show = (s: Section) => !only || only === s;
 
 const pubs = await getPublications();
 const presentations = await getPresentations();
-const stats = citationStats(pubs);
 
 const byYear = (items: Pub[]) => {
   const groups = new Map<number, Pub[]>();
@@ -37,8 +36,7 @@ const tabs = [
 
 <h1>Publications</h1>
 <p class="page-intro">
-  <span class="stats"><strong>{stats.total}</strong> citations across {stats.papers} indexed papers, h-index {stats.hIndex}.</span>
-  Counts come from {scholar.source ?? 'OpenAlex'} and refresh every week{scholar.fetchedAt && <>, most recently on {formatDate(scholar.fetchedAt)}</>}. See also <a href={social.scholar}>Google Scholar</a> and <a href={social.orcid}>ORCID</a>.
+  Journal articles, conference papers, talks and posters. Also listed on <a href={social.scholar}>Google Scholar</a> and <a href={social.orcid}>ORCID</a>.
 </p>
 
 <nav class="tabs" aria-label="Publication types">
@@ -125,18 +123,6 @@ const tabs = [
 }
 
 <style>
-  .stats {
-    display: block;
-    font-size: 0.95rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--fg);
-    margin-bottom: 0.4rem;
-  }
-
-  .stats strong {
-    font-weight: 600;
-  }
-
   .tabs {
     display: flex;
     flex-wrap: wrap;
