@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchPalette from '../components/SearchPalette.astro';
+import { site, social, themeColors } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image, type = 'website', publishedTime, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} - ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  sameAs: [social.github, social.twitter, social.linkedin, social.orcid, social.scholar],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="data:," />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={themeColors.light} data-color={themeColors.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={themeColors.dark} data-color={themeColors.dark} media="(prefers-color-scheme: dark)" />
+    <script is:inline define:vars={{ themeColors }}>
+      const root = document.documentElement;
+      root.classList.add('js');
+      let theme = null;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch {}
+      if (theme === 'light' || theme === 'dark') {
+        root.dataset.theme = theme;
+        const color = themeColors[theme];
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+      }
+    </script>
+    <meta property="og:type" content={type} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content={`@${site.twitter}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <SearchPalette />
+  </body>
+</html>

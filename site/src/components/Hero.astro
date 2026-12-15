@@ -1,0 +1,246 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/ani.jpg';
+import { site, social } from '../site.config';
+
+const [lede, ...details] = site.hero.lines;
+const links = [
+  { label: 'CV', href: site.cv, pdf: true },
+  { label: 'Résumé', href: site.resume, pdf: true },
+  { label: 'GitHub', href: social.github },
+  { label: 'Google Scholar', href: social.scholar },
+];
+---
+
+<section class="wrap hero" aria-label="Introduction" data-hero>
+  <div class="intro">
+    <p class="prompt" aria-hidden="true">
+      <span class="who">{site.handle}@{site.host}</span>:<span class="cwd">~</span>$ <span class="cmd" data-cmd>{site.hero.command}</span>
+    </p>
+    <h1 class="name type">
+      <span class="ghost">{site.name}</span><span class="ink" aria-hidden="true" data-type={site.name}></span>
+    </h1>
+    <p class="lede type">
+      <span class="ghost">{lede}</span><span class="ink" aria-hidden="true" data-type={lede}></span>
+    </p>
+    {details.map((line) => <p class="details reveal">{line}</p>)}
+    <ul class="links reveal">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>
+              {l.label}
+              {l.pdf && <span class="visually-hidden">(PDF)</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <Image src={portrait} alt="Portrait of Anirban Nandi" width={208} densities={[1, 2]} class="portrait" loading="eager" fetchpriority="high" />
+</section>
+
+<script>
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function type(el: HTMLElement, text: string, msPerChar: number) {
+    el.textContent = '';
+    el.classList.add('done', 'typing');
+    for (let i = 1; i <= text.length; i++) {
+      el.textContent = text.slice(0, i);
+      await wait(msPerChar);
+    }
+  }
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const cmd = hero?.querySelector<HTMLElement>('[data-cmd]');
+  if (hero && cmd && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const [name, lede] = [...hero.querySelectorAll<HTMLElement>('[data-type]')];
+    const steps: [HTMLElement, string, number][] = [
+      [cmd, cmd.textContent ?? '', 85],
+      [name, name.dataset.type ?? '', 60],
+      [lede, lede.dataset.type ?? '', 22],
+    ];
+
+    (async () => {
+      await wait(250);
+      for (const [i, [el, text, speed]] of steps.entries()) {
+        await type(el, text, speed);
+        if (i < steps.length - 1) {
+          await wait(280);
+          el.classList.remove('typing');
+        }
+      }
+      hero.classList.add('revealed');
+      await wait(1600);
+      steps.at(-1)?.[0].classList.remove('typing');
+    })();
+  }
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem 3rem;
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  .prompt {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .who {
+    color: var(--accent);
+  }
+
+  .cwd {
+    color: var(--fg);
+  }
+
+  :global(.js) .cmd:not(.done) {
+    visibility: hidden;
+  }
+
+  .cmd.typing::after {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.15em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .type {
+    display: grid;
+    text-wrap: wrap;
+  }
+
+  .type > span {
+    grid-area: 1 / 1;
+  }
+
+  :global(.js) .ghost {
+    color: transparent;
+  }
+
+  .ink {
+    pointer-events: none;
+  }
+
+  .ink.typing::after {
+    content: '';
+    display: inline-block;
+    width: 0.06em;
+    min-width: 2px;
+    height: 0.95em;
+    margin-left: 0.06em;
+    vertical-align: -0.12em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  :global(.js) .reveal {
+    opacity: 0;
+    transform: translateY(0.35rem);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  :global(.js) .revealed .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .name {
+    font-weight: 650;
+    font-size: clamp(2.4rem, 6vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.25rem;
+  }
+
+  .lede {
+    font-size: clamp(1.2rem, 2vw, 1.4rem);
+    line-height: 1.45;
+    max-width: 38ch;
+    margin: 0 0 0.75rem;
+  }
+
+  .details {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 2rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .links a {
+    color: var(--fg);
+    text-decoration-color: var(--line);
+  }
+
+  .links a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .hero :global(.portrait) {
+    width: 13rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .cmd:not(.done) {
+      visibility: visible;
+    }
+
+    :global(.js) .ghost {
+      color: inherit;
+    }
+
+    :global(.js) .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero :global(.portrait) {
+      order: -1;
+      width: 5.5rem;
+      border-radius: 50%;
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, social } from '../site.config';
+
+const channels = [
+  { label: 'Email', value: site.email, href: social.email },
+  { label: 'GitHub', value: `@${site.github}`, href: social.github },
+  { label: 'LinkedIn', value: site.linkedin, href: social.linkedin },
+  { label: 'X / Twitter', value: `@${site.twitter}`, href: social.twitter },
+  { label: 'Google Scholar', value: 'profile', href: social.scholar },
+  { label: 'ORCID', value: site.orcid, href: social.orcid },
+];
+---
+
+<Base title="Contact" description="How to reach Anirban Nandi.">
+  <div class="wrap page">
+    <h1>Contact</h1>
+    <div class="prose">
+      <p>Feel free to drop me an email at <a href={social.email}>{site.email}</a>.</p>
+      <p>I am not very active on Twitter, but I am hoping to change that :)</p>
+    </div>
+    <dl class="channels">
+      {
+        channels.map((c) => (
+          <div>
+            <dt>{c.label}</dt>
+            <dd>
+              <a href={c.href}>{c.value}</a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .channels {
+    max-width: var(--measure);
+    margin: 2.5rem 0 0;
+    font-size: 0.97rem;
+  }
+
+  .channels div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { getPosts, formatDate, termSlug } from '../lib/data';
+
+interface Props {
+  field: 'tags' | 'categories';
+  title: string;
+}
+
+const { field, title } = Astro.props;
+const posts = await getPosts();
+const groups = new Map<string, { label: string; posts: typeof posts }>();
+for (const post of posts) {
+  for (const term of post.data[field]) {
+    const slug = termSlug(term);
+    const existing = groups.get(slug);
+    if (existing) existing.posts.push(post);
+    else groups.set(slug, { label: term.toLowerCase(), posts: [post] });
+  }
+}
+const terms = [...groups.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label));
+---
+
+<h1>{title}</h1>
+<nav class="terms" aria-label={title}>
+  {terms.map(([slug, group]) => <a href={`#${slug}`}>{group.label} <span class="dim">{group.posts.length}</span></a>)}
+</nav>
+{
+  terms.map(([slug, group]) => (
+    <section id={slug}>
+      <h2>{group.label}</h2>
+      <ul>
+        {group.posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            <time class="dim" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date, { year: 'numeric', month: 'short' })}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  section {
+    max-width: var(--measure);
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+  }
+
+  time {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+</style>

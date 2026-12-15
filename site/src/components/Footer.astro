@@ -1,0 +1,71 @@
+---
+import { social } from '../site.config';
+import { github, formatDate } from '../lib/data';
+
+const links = [
+  { label: 'GitHub', href: social.github },
+  { label: 'Google Scholar', href: social.scholar },
+  { label: 'ORCID', href: social.orcid },
+  { label: 'LinkedIn', href: social.linkedin },
+  { label: 'X / Twitter', href: social.twitter },
+  { label: 'Email', href: social.email },
+  { label: 'RSS', href: '/feed.xml' },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="stamp">
+      Static site built with Astro and deployed by GitHub Actions.
+      {github.fetchedAt && <>GitHub activity last refreshed {formatDate(github.fetchedAt)}.</>}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--fg);
+  }
+
+  .stamp {
+    margin: 0;
+    max-width: 34rem;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { nav, site } from '../site.config';
+---
+
+<Base title="Page not found" noindex>
+  <div class="wrap page">
+    <pre class="term" aria-hidden="true"><span class="who">{site.handle}@{site.host}</span>:~$ cd <span data-path>this-page</span>
+cd: no such file or directory</pre>
+    <h1>This page doesn't exist</h1>
+    <p class="page-intro">The link may be out of date, or the page moved when the site was rebuilt. Try one of these, or press <kbd>/</kbd> to search.</p>
+    <ul>
+      <li><a href="/">home</a></li>
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<script>
+  const el = document.querySelector('[data-path]');
+  if (el) {
+    try {
+      el.textContent = decodeURIComponent(window.location.pathname);
+    } catch {
+      el.textContent = window.location.pathname;
+    }
+  }
+</script>
+
+<style>
+  .term {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .who {
+    color: var(--accent);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.97rem;
+    font-weight: 500;
+  }
+</style>

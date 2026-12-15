@@ -1,0 +1,145 @@
+# Curated publication list. Citation counts and newly indexed papers are
+# fetched at build time by scripts/fetch-data.mjs and merged in by DOI.
+
+- id: wei-2023-natcommun
+  kind: journal
+  title: Associations between in vitro, in vivo and in silico cell classes in mouse primary visual cortex
+  authors: [Yina Wei, Anirban Nandi, Xiaoxuan Jia, Joshua H. Siegle, Daniel Denman, Soo Yeun Lee, Anatoly Buchin, Werner Van Geit, Clayton P. Mosher, Shawn Olsen, Costas A. Anastassiou]
+  venue: Nature Communications
+  year: 2023
+  details: "14, 2344"
+  doi: 10.1038/s41467-023-37844-8
+
+- id: buchin-2022-cellrep
+  kind: journal
+  title: Multi-modal characterization and simulation of human epileptic circuitry
+  authors: [Anatoly Buchin, Rebecca de Frates, Anirban Nandi, Rusty Mann, Peter Chong, Lindsay Ng, Jeremy Miller, Rebecca Hodge, Brian Kalmbach, Soumita Bose, Ueli Rutishauser, Stephen McConoughey, Ed Lein, Jim Berg, Staci Sorensen, Ryder Gwinn, Christof Koch, Jonathan Ting, Costas A. Anastassiou]
+  venue: Cell Reports
+  year: 2022
+  details: "41(13), 111873"
+  doi: 10.1016/j.celrep.2022.111873
+  preprint: 10.1101/2020.04.24.060178
+
+- id: nandi-2022-cellrep
+  kind: journal
+  title: Single-neuron models linking electrophysiology, morphology, and transcriptomics across cortical cell types
+  authors: [Anirban Nandi, Thomas Chartrand, Werner Van Geit, Anatoly Buchin, Zizhen Yao, Soo Yeun Lee, Yina Wei, Brian Kalmbach, Brian Lee, Ed Lein, Jim Berg, Uygar Sümbül, Christof Koch, Bosiljka Tasic, Costas A. Anastassiou]
+  venue: Cell Reports
+  year: 2022
+  details: "40(6), 111176"
+  doi: 10.1016/j.celrep.2022.111176
+  preprint: 10.1101/2020.04.09.030239
+
+- id: schneider-mizell-2021-elife
+  kind: journal
+  title: Structure and function of axo-axonic inhibition
+  authors: [Casey M. Schneider-Mizell, Agnes L. Bodor, Forrest Collman, Derrick Brittain, Adam Bleckert, Sven Dorkenwald, Nicholas L. Turner, Thomas Macrina, Kisuk Lee, Ran Lu, Jingpeng Wu, Jun Zhuang, Anirban Nandi, Brian Hu, JoAnn Buchanan, Marc M. Takeno, Russel Torres, Gayathri Mahalingam, Daniel J. Bumbarger, Yang Li, Thomas Chartrand, Nico Kemnitz, William M. Silversmith, Dodam Ih, Jonathan Zung, Aleksandar Zlateski, Ignacio Tartavull, Sergiy Popovych, William Wong, Manuel Castro, Chris S. Jordan, Emmanouil Froudarakis, Lynne Becker, Shelby Suckow, Jacob Reimer, Andreas S. Tolias, Costas A. Anastassiou, H. Sebastian Seung, R. Clay Reid, Nuno Maçarico da Costa]
+  venue: eLife
+  year: 2021
+  details: "10, e73783"
+  doi: 10.7554/eLife.73783
+
+- id: mosher-2020-cellrep
+  kind: journal
+  title: Cellular classes in the human brain revealed in vivo by heartbeat-related modulation of the extracellular action potential waveform
+  authors: [Clayton P. Mosher, Yina Wei, Jan Kamiński, Anirban Nandi, Adam N. Mamelak, Costas A. Anastassiou, Ueli Rutishauser]
+  venue: Cell Reports
+  year: 2020
+  details: "30(10), 3536–3551"
+  doi: 10.1016/j.celrep.2020.02.027
+
+- id: mallik-2020-jneurosci
+  kind: journal
+  title: Neural circuit dynamics for sensory detection
+  authors: [Sruti Mallik, Srinath Nizampatnam, Anirban Nandi, Debajit Saha, Baranidharan Raman, ShiNung Ching]
+  venue: Journal of Neuroscience
+  year: 2020
+  details: "40(17), 3408–3423"
+  doi: 10.1523/JNEUROSCI.2185-19.2020
+
+- id: nandi-2019-sicon
+  kind: journal
+  title: Optimal control for fast, accurate threshold-hitting
+  authors: [Anirban Nandi, Heinz Schättler, ShiNung Ching]
+  venue: SIAM Journal on Control and Optimization
+  year: 2019
+  details: "57(4), 2269–2291"
+  doi: 10.1137/17M1161580
+
+- id: kalmbach-2018-neuron
+  kind: journal
+  title: h-Channels contribute to divergent intrinsic membrane properties of supragranular pyramidal neurons in human versus mouse cerebral cortex
+  authors: [Brian E. Kalmbach, Anatoly Buchin, Brian Long, Jennie Close, Anirban Nandi, Jeremy A. Miller, Trygve E. Bakken, Rebecca D. Hodge, Peter Chong, Rebecca de Frates, Kael Dai, Zoe Maltzer, Philip R. Nicovich, C. Dirk Keene, Daniel L. Silbergeld, Ryder P. Gwinn, Charles Cobbs, Andrew L. Ko, Jeffrey G. Ojemann, Christof Koch, Costas A. Anastassiou, Ed S. Lein, Jonathan T. Ting]
+  venue: Neuron
+  year: 2018
+  details: "100(5), 1194–1208"
+  doi: 10.1016/j.neuron.2018.10.012
+
+- id: nandi-2018-tcns
+  kind: journal
+  title: Control analysis and design for statistical models of spiking networks
+  authors: [Anirban Nandi, MohammadMehdi Kafashan, ShiNung Ching]
+  venue: IEEE Transactions on Control of Network Systems
+  year: 2018
+  details: "5(3), 1146–1156"
+  doi: 10.1109/TCNS.2017.2687824
+
+- id: nandi-2017-jmn
+  kind: journal
+  title: Fundamental limits of forced asynchronous spiking with integrate and fire dynamics
+  authors: [Anirban Nandi, Heinz Schättler, Jason T. Ritt, ShiNung Ching]
+  venue: The Journal of Mathematical Neuroscience
+  year: 2017
+  details: "7(1), 11"
+  doi: 10.1186/s13408-017-0053-5
+
+- id: kafashan-2016-neunet
+  kind: journal
+  title: Relating observability and compressed sensing of time-varying signals in recurrent linear networks
+  authors: [MohammadMehdi Kafashan, Anirban Nandi, ShiNung Ching]
+  venue: Neural Networks
+  year: 2016
+  details: "83, 11–20"
+  doi: 10.1016/j.neunet.2016.07.007
+
+- id: nandi-2017-thesis
+  kind: thesis
+  title: Extrinsic and intrinsic control of integrative processes in neural systems
+  authors: [Anirban Nandi]
+  venue: Ph.D. dissertation, Washington University in St. Louis
+  year: 2017
+  doi: 10.7936/K7H41QVJ
+
+- id: nandi-2017-acc
+  kind: conference
+  title: Selective spiking in neuronal populations
+  authors: [Anirban Nandi, Heinz Schättler, ShiNung Ching]
+  venue: American Control Conference (ACC)
+  year: 2017
+  details: "2811–2816"
+  doi: 10.23919/ACC.2017.7963377
+
+- id: nandi-2016-acc
+  kind: conference
+  title: Controlling point process generalized linear models of neural spiking
+  authors: [Anirban Nandi, MohammadMehdi Kafashan, ShiNung Ching]
+  venue: American Control Conference (ACC)
+  year: 2016
+  details: "5779–5784"
+  doi: 10.1109/ACC.2016.7526575
+
+- id: ritt-2016-aps
+  kind: conference
+  title: Neurocontrol in sensory cortex
+  authors: [Jason Ritt, Anirban Nandi, Joseph Schroeder, ShiNung Ching]
+  venue: APS Meeting Abstracts
+  year: 2016
+
+- id: nandi-2014-cdc
+  kind: conference
+  title: Non-negative inputs for underactuated control of spiking in coupled integrate-and-fire neurons
+  authors: [Anirban Nandi, Jason T. Ritt, ShiNung Ching]
+  venue: IEEE Conference on Decision and Control (CDC)
+  year: 2014
+  details: "3041–3046"
+  doi: 10.1109/CDC.2014.7039857

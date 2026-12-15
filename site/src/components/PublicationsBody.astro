@@ -1,0 +1,232 @@
+---
+import PublicationItem from './PublicationItem.astro';
+import { social } from '../site.config';
+import { getPublications, getPresentations, type Pub, type PubSection as Section } from '../lib/data';
+
+interface Props {
+  only?: Section;
+}
+
+const { only } = Astro.props;
+const show = (s: Section) => !only || only === s;
+
+const pubs = await getPublications();
+const presentations = await getPresentations();
+
+const byYear = (items: Pub[]) => {
+  const groups = new Map<number, Pub[]>();
+  for (const p of items) groups.set(p.year, [...(groups.get(p.year) ?? []), p]);
+  return [...groups.entries()].sort((a, b) => b[0] - a[0]);
+};
+
+const journals = byYear(pubs.filter((p) => p.kind === 'journal'));
+const conferences = byYear(pubs.filter((p) => p.kind === 'conference'));
+const thesis = pubs.filter((p) => p.kind === 'thesis');
+const talks = presentations.filter((p) => p.kind === 'talk');
+const posters = presentations.filter((p) => p.kind === 'poster');
+
+const tabs = [
+  { label: 'All', href: '/publications/', current: !only },
+  { label: 'Journal articles', href: '/publications/journals/', current: only === 'journals' },
+  { label: 'Conference papers', href: '/publications/conferences/', current: only === 'conferences' },
+  { label: 'Talks', href: '/publications/talks/', current: only === 'talks' },
+  { label: 'Posters', href: '/publications/posters/', current: only === 'posters' },
+];
+---
+
+<h1>Publications</h1>
+<p class="page-intro">
+  Journal articles, conference papers, talks and posters. Also listed on <a href={social.scholar}>Google Scholar</a> and <a href={social.orcid}>ORCID</a>.
+</p>
+
+<nav class="tabs" aria-label="Publication types">
+  {
+    tabs.map((t) => (
+      <a href={t.href} aria-current={t.current ? 'page' : undefined}>
+        {t.label}
+      </a>
+    ))
+  }
+</nav>
+
+{
+  show('journals') && (
+    <section id="journals" aria-labelledby="journals-heading">
+      <h2 id="journals-heading">Journal articles</h2>
+      {journals.map(([year, items]) => (
+        <div class="year-group">
+          <p class="year">{year}</p>
+          <ol>
+            {items.map((pub) => (
+              <PublicationItem pub={pub} showYear={false} />
+            ))}
+          </ol>
+        </div>
+      ))}
+      {thesis.length > 0 && (
+        <div class="year-group">
+          <p class="year">Thesis</p>
+          <ol>
+            {thesis.map((pub) => (
+              <PublicationItem pub={pub} />
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
+  )
+}
+
+{
+  show('conferences') && (
+    <section id="conferences" aria-labelledby="conferences-heading">
+      <h2 id="conferences-heading">Conference papers and abstracts</h2>
+      {conferences.map(([year, items]) => (
+        <div class="year-group">
+          <p class="year">{year}</p>
+          <ol>
+            {items.map((pub) => (
+              <PublicationItem pub={pub} showYear={false} />
+            ))}
+          </ol>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+{
+  [
+    { key: 'talks' as const, heading: 'Talks', items: talks },
+    { key: 'posters' as const, heading: 'Posters', items: posters },
+  ].map(
+    (group) =>
+      show(group.key) && (
+        <section id={group.key} aria-labelledby={`${group.key}-heading`}>
+          <h2 id={`${group.key}-heading`}>{group.heading}</h2>
+          <ol class="presentations">
+            {group.items.map((p) => (
+              <li>
+                <p class="date">{p.date}</p>
+                <div>
+                  <p class="title">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</p>
+                  <p class="event">
+                    {p.event}, {p.place}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ),
+  )
+}
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+
+  .tabs a {
+    padding: 0.6rem 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .tabs a:hover {
+    color: var(--fg);
+  }
+
+  .tabs a[aria-current='page'] {
+    color: var(--fg);
+    box-shadow: inset 0 -1.5px 0 var(--accent);
+  }
+
+  section {
+    margin-top: 3.25rem;
+  }
+
+  section > h2 {
+    margin-bottom: 1rem;
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 46rem);
+    gap: 1.5rem;
+  }
+
+  .year {
+    margin: 0;
+    padding-top: 1.15rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-self: start;
+    position: sticky;
+    top: 4.5rem;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .presentations li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 44rem);
+    gap: 1.5rem;
+    padding-block: 0.9rem;
+  }
+
+  .presentations p {
+    margin: 0;
+  }
+
+  .date {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-top: 0.25rem;
+  }
+
+  .presentations .title {
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .presentations .title a {
+    color: var(--fg);
+    text-decoration-color: var(--line);
+  }
+
+  .presentations .title a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .event {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 40rem) {
+    .year-group,
+    .presentations li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    .year {
+      position: static;
+    }
+  }
+</style>
