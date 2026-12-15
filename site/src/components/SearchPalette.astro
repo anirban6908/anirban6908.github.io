@@ -8,7 +8,7 @@
         autocomplete="off"
         spellcheck="false"
         role="combobox"
-        aria-expanded="true"
+        aria-expanded="false"
         aria-controls="search-results"
         aria-autocomplete="list"
         data-search-input
@@ -89,23 +89,25 @@
         text.textContent = doc.meta ? `${doc.meta}. ${snippet(doc, q)}` : snippet(doc, q);
         a.append(type, title, text);
         li.append(a);
-        li.addEventListener('mousemove', () => setActive(i));
+        li.addEventListener('mouseenter', () => setActive(i, false));
         return li;
       }),
     );
-    input.setAttribute('aria-activedescendant', results.length ? 'search-opt-0' : '');
+    input.setAttribute('aria-expanded', String(results.length > 0));
+    if (results.length) input.setAttribute('aria-activedescendant', 'search-opt-0');
+    else input.removeAttribute('aria-activedescendant');
     hint.hidden = results.length > 0;
     if (!results.length) {
       hint.textContent = q ? `No matches for "${q}". Try a broader word, like a topic or a co-author's name.` : 'Type to search posts, papers, talks and pages.';
     }
   }
 
-  function setActive(i: number) {
+  function setActive(i: number, scroll = true) {
     if (!current.length) return;
     active = (i + current.length) % current.length;
     list.querySelectorAll('li').forEach((li, j) => li.setAttribute('aria-selected', String(j === active)));
     input.setAttribute('aria-activedescendant', `search-opt-${active}`);
-    list.children[active]?.scrollIntoView({ block: 'nearest' });
+    if (scroll) list.children[active]?.scrollIntoView({ block: 'nearest' });
   }
 
   function search() {
@@ -149,9 +151,8 @@
   document.querySelectorAll('[data-search-open]').forEach((el) => el.addEventListener('click', open));
 
   document.addEventListener('keydown', (e) => {
-    const target = e.target as HTMLElement;
-    const typing = target.closest('input, textarea, select, [contenteditable="true"]');
-    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+    const typing = e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable="true"]');
+    if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
       e.preventDefault();
       open();
     }

@@ -18,12 +18,13 @@ const repoIsObject = (item: Activity) =>
     <ol class="feed">
       {shown.map((item) => (
         <li>
-          <time datetime={item.date} data-relative>
+          <time datetime={item.date} title={formatDate(item.date)} data-relative>
             {formatDate(item.date, { month: 'short', day: 'numeric' })}
           </time>
           <div>
             <p class="what">
-              {item.text} {!repoIsObject(item) && 'in '}
+              {!item.title && item.url !== item.repoUrl ? <a href={item.url}>{item.text}</a> : item.text}{' '}
+              {!repoIsObject(item) && 'in '}
               <a href={item.repoUrl}>{item.repo}</a>
             </p>
             {item.title && (
@@ -48,11 +49,11 @@ const repoIsObject = (item: Activity) =>
     ['week', 7 * 864e5],
     ['day', 864e5],
     ['hour', 36e5],
+    ['minute', 60e3],
   ];
   document.querySelectorAll<HTMLTimeElement>('time[data-relative]').forEach((el) => {
     const diff = new Date(el.dateTime).getTime() - Date.now();
-    const [unit, ms] = units.find(([, ms]) => Math.abs(diff) >= ms) ?? ['hour', 36e5];
-    el.title = el.textContent ?? '';
+    const [unit, ms] = units.find(([, ms]) => Math.abs(diff) >= ms) ?? ['minute', 60e3];
     el.textContent = rtf.format(Math.round(diff / ms), unit);
   });
 </script>

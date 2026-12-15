@@ -119,7 +119,8 @@ async function fetchPublicCalendar() {
 
 function eventKey(e) {
   const p = e.payload;
-  const number = p.pull_request?.number ?? p.number ?? p.issue?.number ?? '';
+  const ref = e.type === 'PushEvent' || e.type === 'CreateEvent' ? `${p.ref_type ?? ''}:${p.ref ?? ''}` : '';
+  const number = p.pull_request?.number ?? p.number ?? p.issue?.number ?? ref;
   return `${e.type}|${e.repo.name}|${number}`;
 }
 
@@ -133,7 +134,10 @@ async function summarizeEvents(events) {
     const g = groups.get(key);
     if (g) {
       g.count += 1;
-      if (e.created_at > g.date) g.date = e.created_at;
+      if (e.created_at > g.date) {
+        g.date = e.created_at;
+        g.event = e;
+      }
     } else {
       groups.set(key, { type, event: e, count: 1, date: e.created_at });
     }
@@ -226,11 +230,7 @@ async function summarizeEvents(events) {
 }
 
 async function fetchGitHub(previous) {
-  const [user, events, repos] = await Promise.all([
-    gh(`/users/${site.github}`),
-    gh(`/users/${site.github}/events/public?per_page=100`),
-    gh(`/users/${site.github}/repos?per_page=100&sort=pushed`),
-  ]);
+  const events = await gh(`/users/${site.github}/events/public?per_page=100`);
 
   const calendar = await (token ? fetchCalendar() : Promise.reject(new Error('no token')))
     .catch(() => fetchPublicCalendar())
@@ -241,24 +241,7 @@ async function fetchGitHub(previous) {
 
   return {
     fetchedAt: new Date().toISOString(),
-    profile: {
-      login: user.login,
-      url: user.html_url,
-      avatar: user.avatar_url,
-      publicRepos: user.public_repos,
-      followers: user.followers,
-    },
     activity: await summarizeEvents(events),
-    repos: repos
-      .filter((r) => !r.fork && !r.archived)
-      .map((r) => ({
-        name: r.name,
-        url: r.html_url,
-        description: r.description,
-        language: r.language,
-        stars: r.stargazers_count,
-        pushedAt: r.pushed_at,
-      })),
     calendar,
   };
 }
@@ -354,10 +337,11 @@ async function discoverWorks(curated) {
       source: 'OpenAlex',
     });
   }
-  return [...found.values()].map(({ type, ...rest }) => ({
-    ...rest,
-    venue: type === 'preprint' && !rest.venue.toLowerCase().includes('rxiv') ? `${rest.venue} (preprint)` : rest.venue,
-  }));
+  return [...found.values()].map(({ type, ...rest }) => {
+    const low = rest.venue.toLowerCase();
+    const needsTag = type === 'preprint' && rest.venue && !low.includes('rxiv') && !low.includes('preprint');
+    return { ...rest, venue: needsTag ? `${rest.venue} (preprint)` : rest.venue };
+  });
 }
 
 async function fetchScholar(previous) {
@@ -366,11 +350,20 @@ async function fetchScholar(previous) {
   const citations = { ...(previous.citations ?? {}) };
 
   let source = 'OpenAlex';
+  let fetched = 0;
   try {
-    const res = await openalex(
-      `/works?filter=doi:${dois.join('|')}&per-page=100&select=doi,cited_by_count`,
-    );
-    for (const w of res.results) citations[normDoi(w.doi)] = w.cited_by_count;
+    // OpenAlex limits OR-joined filter values to 50 per request.
+    for (let i = 0; i < dois.length; i += 50) {
+      const batch = dois.slice(i, i + 50);
+      const res = await openalex(
+        `/works?filter=doi:${batch.join('|')}&per-page=100&select=doi,cited_by_count`,
+      );
+      for (const w of res.results) {
+        if (!w.doi) continue;
+        citations[normDoi(w.doi)] = w.cited_by_count;
+        fetched += 1;
+      }
+    }
   } catch (err) {
     console.warn(`[fetch-data] OpenAlex citations failed, trying Crossref (${err.message})`);
     source = 'Crossref';
@@ -379,7 +372,14 @@ async function fetchScholar(previous) {
   const missing = dois.filter((d) => citations[d] === undefined || source === 'Crossref');
   for (const doi of missing) {
     const count = await crossrefCitations(doi).catch(() => null);
-    if (count !== null) citations[doi] = count;
+    if (count !== null) {
+      citations[doi] = count;
+      fetched += 1;
+    }
+  }
+
+  if (dois.length > 0 && fetched === 0) {
+    throw new Error('neither OpenAlex nor Crossref returned citation counts');
   }
 
   const discovered = await discoverWorks(curated).catch((err) => {

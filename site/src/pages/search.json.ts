@@ -1,11 +1,12 @@
-import { getPosts, getPublications, getPresentations } from '../lib/data';
+import { doiUrl, getPosts, getPublications, getPresentations } from '../lib/data';
+import { site } from '../site.config';
 
 type Doc = { type: string; title: string; url: string; text: string; meta?: string };
 
 function plain(markdown = '') {
   return markdown
-    .replace(/^import .*$/gm, '')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^\|?(?:\s*:?-+:?\s*\|)+\s*$/gm, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -23,7 +24,8 @@ const pages: Doc[] = [
   },
   { type: 'page', title: 'Publications', url: '/publications/', text: 'Journal articles, conference papers, talks, posters, citation counts.' },
   { type: 'page', title: 'Contact', url: '/contact/', text: 'Email, GitHub, LinkedIn, Twitter, Google Scholar, ORCID.' },
-  { type: 'page', title: 'CV (PDF)', url: '/assets/pdfs/Anirban_Nandi_CV.pdf', text: 'Curriculum vitae, résumé, experience, education.' },
+  { type: 'page', title: 'CV (PDF)', url: site.cv, text: 'Curriculum vitae, academic experience, education, publications.' },
+  { type: 'page', title: 'Résumé (PDF)', url: site.resume, text: 'Résumé, industry experience, education, skills.' },
 ];
 
 export async function GET() {
@@ -37,12 +39,12 @@ export async function GET() {
       title: post.data.title,
       url: `/blog/${post.id}/`,
       meta: post.data.tags.join(', '),
-      text: `${post.data.excerpt}. ${plain(post.body)}`.slice(0, 4000),
+      text: `${post.data.excerpt}. ${plain(post.body)}`,
     })),
     ...pubs.map((pub) => ({
       type: pub.kind === 'conference' ? 'conference paper' : pub.kind === 'thesis' ? 'dissertation' : 'paper',
       title: pub.title,
-      url: pub.doi ? `https://doi.org/${pub.doi}` : '/publications/',
+      url: pub.doi ? doiUrl(pub.doi) : (pub.url ?? (pub.kind === 'conference' ? '/publications/conferences/' : '/publications/')),
       meta: `${pub.venue}, ${pub.year}`,
       text: pub.authors.join(', '),
     })),

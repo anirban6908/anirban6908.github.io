@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/ani.jpg';
-import { site } from '../site.config';
+import { site, social } from '../site.config';
 
 const [lede, ...details] = site.hero.lines;
 const links = [
   { label: 'CV', href: site.cv, pdf: true },
   { label: 'Résumé', href: site.resume, pdf: true },
-  { label: 'GitHub', href: `https://github.com/${site.github}` },
-  { label: 'Google Scholar', href: site.scholar },
+  { label: 'GitHub', href: social.github },
+  { label: 'Google Scholar', href: social.scholar },
 ];
 ---
 
@@ -37,7 +37,7 @@ const links = [
       }
     </ul>
   </div>
-  <Image src={portrait} alt="Portrait of Anirban Nandi" width={208} densities={[1, 2]} class="portrait" loading="eager" />
+  <Image src={portrait} alt="Portrait of Anirban Nandi" width={208} densities={[1, 2]} class="portrait" loading="eager" fetchpriority="high" />
 </section>
 
 <script>
@@ -54,7 +54,7 @@ const links = [
 
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const cmd = hero?.querySelector<HTMLElement>('[data-cmd]');
-  if (hero && cmd) {
+  if (hero && cmd && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const [name, lede] = [...hero.querySelectorAll<HTMLElement>('[data-type]')];
     const steps: [HTMLElement, string, number][] = [
       [cmd, cmd.textContent ?? '', 85],
@@ -62,27 +62,19 @@ const links = [
       [lede, lede.dataset.type ?? '', 22],
     ];
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const [el, text] of steps) {
-        el.textContent = text;
-        el.classList.add('done');
+    (async () => {
+      await wait(250);
+      for (const [i, [el, text, speed]] of steps.entries()) {
+        await type(el, text, speed);
+        if (i < steps.length - 1) {
+          await wait(280);
+          el.classList.remove('typing');
+        }
       }
       hero.classList.add('revealed');
-    } else {
-      (async () => {
-        await wait(250);
-        for (const [i, [el, text, speed]] of steps.entries()) {
-          await type(el, text, speed);
-          if (i < steps.length - 1) {
-            await wait(280);
-            el.classList.remove('typing');
-          }
-        }
-        hero.classList.add('revealed');
-        await wait(1600);
-        lede.classList.remove('typing');
-      })();
-    }
+      await wait(1600);
+      steps.at(-1)?.[0].classList.remove('typing');
+    })();
   }
 </script>
 
@@ -223,6 +215,21 @@ const links = [
     object-fit: cover;
     object-position: 50% 30%;
     border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .cmd:not(.done) {
+      visibility: visible;
+    }
+
+    :global(.js) .ghost {
+      color: inherit;
+    }
+
+    :global(.js) .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   @media (max-width: 44rem) {

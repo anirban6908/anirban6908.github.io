@@ -156,7 +156,7 @@ pre code {
 }
 
 pre {
-  background: var(--surface) !important;
+  background: var(--surface);
   border-radius: 6px;
   padding: 1rem 1.15rem;
   overflow-x: auto;
@@ -199,15 +199,18 @@ th {
   font-weight: 600;
 }
 
+@media (max-width: 44rem) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .wrap {
   width: 100%;
   max-width: var(--wide);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.measure {
-  max-width: var(--measure);
 }
 
 .mono {
@@ -277,10 +280,6 @@ th {
   font-size: 0.85rem;
   color: var(--muted);
   margin-top: 0.5rem;
-}
-
-.prose .bleed {
-  max-width: min(var(--wide), calc(100vw - 2 * var(--gutter)));
 }
 
 .prose li {

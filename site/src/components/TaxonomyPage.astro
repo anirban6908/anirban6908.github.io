@@ -1,5 +1,5 @@
 ---
-import { getPosts, formatDate } from '../lib/data';
+import { getPosts, formatDate, termSlug } from '../lib/data';
 
 interface Props {
   field: 'tags' | 'categories';
@@ -8,23 +8,28 @@ interface Props {
 
 const { field, title } = Astro.props;
 const posts = await getPosts();
-const groups = new Map<string, typeof posts>();
+const groups = new Map<string, { label: string; posts: typeof posts }>();
 for (const post of posts) {
-  for (const term of post.data[field]) groups.set(term, [...(groups.get(term) ?? []), post]);
+  for (const term of post.data[field]) {
+    const slug = termSlug(term);
+    const existing = groups.get(slug);
+    if (existing) existing.posts.push(post);
+    else groups.set(slug, { label: term.toLowerCase(), posts: [post] });
+  }
 }
-const terms = [...groups.keys()].sort((a, b) => a.localeCompare(b));
+const terms = [...groups.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label));
 ---
 
 <h1>{title}</h1>
 <nav class="terms" aria-label={title}>
-  {terms.map((t) => <a href={`#${t.toLowerCase()}`}>{t.toLowerCase()} <span class="dim">{groups.get(t)!.length}</span></a>)}
+  {terms.map(([slug, group]) => <a href={`#${slug}`}>{group.label} <span class="dim">{group.posts.length}</span></a>)}
 </nav>
 {
-  terms.map((t) => (
-    <section id={t.toLowerCase()}>
-      <h2>{t.toLowerCase()}</h2>
+  terms.map(([slug, group]) => (
+    <section id={slug}>
+      <h2>{group.label}</h2>
       <ul>
-        {groups.get(t)!.map((post) => (
+        {group.posts.map((post) => (
           <li>
             <a href={`/blog/${post.id}/`}>{post.data.title}</a>
             <time class="dim" datetime={post.data.date.toISOString()}>

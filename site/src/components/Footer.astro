@@ -1,17 +1,17 @@
 ---
-import { site } from '../site.config';
+import { social } from '../site.config';
 import { github, scholar, formatDate } from '../lib/data';
 
 const links = [
-  { label: 'GitHub', href: `https://github.com/${site.github}` },
-  { label: 'Google Scholar', href: site.scholar },
-  { label: 'ORCID', href: `https://orcid.org/${site.orcid}` },
-  { label: 'LinkedIn', href: `https://www.linkedin.com/in/${site.linkedin}` },
-  { label: 'X / Twitter', href: `https://twitter.com/${site.twitter}` },
-  { label: 'Email', href: `mailto:${site.email}` },
+  { label: 'GitHub', href: social.github },
+  { label: 'Google Scholar', href: social.scholar },
+  { label: 'ORCID', href: social.orcid },
+  { label: 'LinkedIn', href: social.linkedin },
+  { label: 'X / Twitter', href: social.twitter },
+  { label: 'Email', href: social.email },
   { label: 'RSS', href: '/feed.xml' },
 ];
-const refreshed = github.fetchedAt ?? scholar.fetchedAt;
+const refreshed = [github.fetchedAt, scholar.fetchedAt].filter((d): d is string => Boolean(d)).sort().at(-1);
 ---
 
 <footer class="site-footer">

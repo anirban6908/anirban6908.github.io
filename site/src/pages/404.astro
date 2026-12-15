@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { nav, site } from '../site.config';
 ---
 
-<Base title="Page not found">
+<Base title="Page not found" noindex>
   <div class="wrap page">
     <pre class="term" aria-hidden="true"><span class="who">{site.handle}@{site.host}</span>:~$ cd <span data-path>this-page</span>
 cd: no such file or directory</pre>
@@ -24,12 +24,18 @@ cd: no such file or directory</pre>
 
 <script>
   const el = document.querySelector('[data-path]');
-  if (el) el.textContent = decodeURIComponent(window.location.pathname);
+  if (el) {
+    try {
+      el.textContent = decodeURIComponent(window.location.pathname);
+    } catch {
+      el.textContent = window.location.pathname;
+    }
+  }
 </script>
 
 <style>
   .term {
-    background: none !important;
+    background: none;
     border: 0;
     padding: 0;
     font-size: 0.8rem;

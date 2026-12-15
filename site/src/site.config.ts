@@ -1,3 +1,8 @@
+export const themeColors = {
+  light: '#fbfbf9',
+  dark: '#0e1013',
+} as const;
+
 export const site = {
   name: 'Anirban Nandi',
   handle: 'ani',
@@ -21,6 +26,15 @@ export const site = {
       'neuron models | optimization | machine learning | control theory',
     ],
   },
+};
+
+export const social = {
+  email: `mailto:${site.email}`,
+  github: `https://github.com/${site.github}`,
+  linkedin: `https://www.linkedin.com/in/${site.linkedin}`,
+  twitter: `https://twitter.com/${site.twitter}`,
+  scholar: site.scholar,
+  orcid: `https://orcid.org/${site.orcid}`,
 };
 
 export const nav = [

@@ -14,7 +14,7 @@ const cell = 10;
 const pitch = 13;
 const width = weeks.length * pitch - (pitch - cell);
 const height = 7 * pitch - (pitch - cell);
-const level = (n: number) => (n === 0 ? 0 : Math.max(1, Math.ceil((4 * Math.log1p(n)) / Math.log1p(max))));
+const level = (n: number) => (n === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((4 * Math.log1p(n)) / Math.log1p(max)))));
 const opacity = [1, 0.3, 0.5, 0.75, 1];
 ---
 

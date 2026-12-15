@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import ActivityFeed from '../components/ActivityFeed.astro';
 import ContributionRaster from '../components/ContributionRaster.astro';
 import PublicationItem from '../components/PublicationItem.astro';
+import { social } from '../site.config';
 import { github, getPublications, citationStats, getPosts, formatDate } from '../lib/data';
 
 const pubs = await getPublications();
@@ -85,7 +86,7 @@ const news = [
     <section class="row" aria-labelledby="activity-heading">
       <h2 id="activity-heading">On GitHub</h2>
       <div class="body">
-        {github.calendar && github.profile && <ContributionRaster calendar={github.calendar} profileUrl={github.profile.url} />}
+        {github.calendar && <ContributionRaster calendar={github.calendar} profileUrl={social.github} />}
         <ActivityFeed items={github.activity ?? []} limit={5} />
       </div>
     </section>

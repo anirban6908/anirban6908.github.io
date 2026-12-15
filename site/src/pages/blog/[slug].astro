@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate } from '../../lib/data';
+import { getPosts, formatDate, termSlug } from '../../lib/data';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,12 +15,18 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Base title={post.data.title} description={post.data.excerpt} image={post.data.teaser}>
+<Base
+  title={post.data.title}
+  description={post.data.excerpt}
+  image={post.data.teaser}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+>
   <article class="wrap page">
     <header class="post-head">
       <p class="meta mono">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-        {post.data.tags.map((tag) => <a href={`/tags/#${tag.toLowerCase()}`}>#{tag.toLowerCase()}</a>)}
+        {post.data.tags.map((tag) => <a href={`/tags/#${termSlug(tag)}`}>#{tag.toLowerCase()}</a>)}
       </p>
       <h1>{post.data.title}</h1>
       <p class="excerpt">{post.data.excerpt}</p>

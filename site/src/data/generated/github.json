@@ -1,12 +1,5 @@
 {
   "fetchedAt": "2026-12-12T17:57:47.248Z",
-  "profile": {
-    "login": "anirban6908",
-    "url": "https://github.com/anirban6908",
-    "avatar": "https://avatars.githubusercontent.com/u/8251425?v=4",
-    "publicRepos": 25,
-    "followers": 4
-  },
   "activity": [
     {
       "date": "2026-12-08T19:55:05Z",
@@ -67,40 +60,6 @@
       "title": "fix(gcs): review follow-ups for the native GCS backend",
       "url": "https://github.com/tempuslabs-public/llm-d-batch-gateway/pull/2",
       "count": 1
-    }
-  ],
-  "repos": [
-    {
-      "name": "dotfiles",
-      "url": "https://github.com/anirban6908/dotfiles",
-      "description": null,
-      "language": "Shell",
-      "stars": 0,
-      "pushedAt": "2025-04-17T06:14:09Z"
-    },
-    {
-      "name": "anirban6908.github.io",
-      "url": "https://github.com/anirban6908/anirban6908.github.io",
-      "description": "Website ",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2020-09-07T00:52:46Z"
-    },
-    {
-      "name": "All-active-Workflow",
-      "url": "https://github.com/anirban6908/All-active-Workflow",
-      "description": "Creating the code base for All-active Model generation written on top of Bluepyopt",
-      "language": "Python",
-      "stars": 1,
-      "pushedAt": "2020-09-01T17:04:11Z"
-    },
-    {
-      "name": "NrnModelviz",
-      "url": "https://github.com/anirban6908/NrnModelviz",
-      "description": "Vizualization tool for all things single neuron",
-      "language": "AMPL",
-      "stars": 0,
-      "pushedAt": "2019-10-16T06:18:45Z"
     }
   ],
   "calendar": {

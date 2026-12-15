@@ -46,12 +46,14 @@ const isCurrent = (href: string) => {
 </header>
 
 <script>
-  const BG = { light: '#fbfbf9', dark: '#0e1013' } as const;
-  type Theme = keyof typeof BG;
+  type Theme = 'light' | 'dark';
 
   const root = document.documentElement;
   const media = matchMedia('(prefers-color-scheme: light)');
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+  const colorFor = (theme: Theme) =>
+    metas.find((m) => m.media.includes(theme))?.dataset.color ?? '';
   const systemTheme = (): Theme => (media.matches ? 'light' : 'dark');
   const current = (): Theme => (root.dataset.theme as Theme | undefined) ?? systemTheme();
 
@@ -68,9 +70,9 @@ const isCurrent = (href: string) => {
     } catch {}
     if (followSystem) delete root.dataset.theme;
     else root.dataset.theme = next;
-    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-      const scheme = meta.getAttribute('media')?.includes('light') ? 'light' : 'dark';
-      meta.setAttribute('content', followSystem ? BG[scheme] : BG[next]);
+    const nextColor = colorFor(next);
+    metas.forEach((meta) => {
+      meta.content = followSystem ? (meta.dataset.color ?? meta.content) : nextColor;
     });
     syncButton();
   }

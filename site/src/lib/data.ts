@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import githubJson from '../data/generated/github.json';
 import scholarJson from '../data/generated/scholar.json';
+import { site } from '../site.config';
 
 export type Activity = {
   date: string;
@@ -15,9 +16,7 @@ export type Activity = {
 
 export type GitHubData = {
   fetchedAt?: string;
-  profile?: { login: string; url: string; avatar: string; publicRepos: number; followers: number };
   activity?: Activity[];
-  repos?: { name: string; url: string; description: string | null; language: string | null; stars: number; pushedAt: string }[];
   calendar?: { total: number; weeks: [string, number][][] } | null;
 };
 
@@ -46,15 +45,25 @@ type ScholarData = {
 export const github = githubJson as GitHubData;
 export const scholar = scholarJson as ScholarData;
 
+export const normDoi = (doi: string) =>
+  doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '').trim();
+
+export const doiUrl = (doi: string) => `https://doi.org/${doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim()}`;
+
+export const termSlug = (term: string) =>
+  term.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export async function getPublications(): Promise<Pub[]> {
   const citations = scholar.citations ?? {};
   const curated: Pub[] = (await getCollection('publications')).map((entry) => ({
     id: entry.id,
     ...entry.data,
-    citations: entry.data.doi ? citations[entry.data.doi.toLowerCase()] : undefined,
+    citations: entry.data.doi ? citations[normDoi(entry.data.doi)] : undefined,
   }));
   const discovered: Pub[] = (scholar.discovered ?? []).map((p) => ({ ...p, discovered: true }));
-  return [...curated, ...discovered].sort((a, b) => b.year - a.year);
+  return [...curated, ...discovered].sort(
+    (a, b) => b.year - a.year || (b.citations ?? -1) - (a.citations ?? -1) || a.title.localeCompare(b.title),
+  );
 }
 
 export function citationStats(pubs: Pub[]) {
@@ -87,15 +96,13 @@ export async function getPresentations() {
 
 export type PubSection = 'journals' | 'conferences' | 'talks' | 'posters';
 
-export const doiUrl = (doi: string) => `https://doi.org/${doi}`;
-
 export function formatDate(d: Date | string, opts: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' }) {
   return new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
 }
 
 export type AuthorToken = { name: string; me: boolean } | { gap: true };
 
-export function authorTokens(authors: string[], me = 'Anirban Nandi', max = 10): AuthorToken[] {
+export function authorTokens(authors: string[], me = site.name, max = 10): AuthorToken[] {
   const tokens = authors.map((name) => ({ name, me: name === me }));
   if (tokens.length <= max) return tokens;
   const mine = tokens.findIndex((t) => t.me);

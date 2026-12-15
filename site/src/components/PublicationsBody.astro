@@ -1,6 +1,6 @@
 ---
 import PublicationItem from './PublicationItem.astro';
-import { site } from '../site.config';
+import { social } from '../site.config';
 import { getPublications, getPresentations, citationStats, scholar, formatDate, type Pub, type PubSection as Section } from '../lib/data';
 
 interface Props {
@@ -38,7 +38,7 @@ const tabs = [
 <h1>Publications</h1>
 <p class="page-intro">
   <span class="stats"><strong>{stats.total}</strong> citations across {stats.papers} indexed papers, h-index {stats.hIndex}.</span>
-  Counts come from {scholar.source ?? 'OpenAlex'} and refresh every week{scholar.fetchedAt && <>, most recently on {formatDate(scholar.fetchedAt)}</>}. See also <a href={site.scholar}>Google Scholar</a> and <a href={`https://orcid.org/${site.orcid}`}>ORCID</a>.
+  Counts come from {scholar.source ?? 'OpenAlex'} and refresh every week{scholar.fetchedAt && <>, most recently on {formatDate(scholar.fetchedAt)}</>}. See also <a href={social.scholar}>Google Scholar</a> and <a href={social.orcid}>ORCID</a>.
 </p>
 
 <nav class="tabs" aria-label="Publication types">
